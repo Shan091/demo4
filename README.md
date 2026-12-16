@@ -6,7 +6,7 @@ A responsive one-page portfolio concept for a fictional first-year BCA student. 
 
 ## Highlights
 
-- Floating, sticky glass navigation bar with light and dark themes
+- Floating glass navigation bar that hides on scroll down and returns on scroll up
 - Custom SVG code prompt logo and matching favicon
 - Editorial hero with a live build log and typing effect
 - Responsive layouts for desktop, tablet, and mobile
@@ -83,6 +83,8 @@ The design tokens are at the top of `css/style.css`. The main palette and glass 
 - `--header-shadow`
 
 Dark and light theme values are defined separately. The default theme is dark. The selected theme is stored under the `portfolio-theme` key in `localStorage`.
+
+The header auto-hide behavior is controlled in `js/script.js` by `HEADER_HIDE_AFTER`, `HEADER_DOWN_THRESHOLD`, and `HEADER_UP_THRESHOLD`.
 
 ### Logo and favicon
 

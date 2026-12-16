@@ -290,6 +290,17 @@ main,
   height: var(--header-height);
   padding-block: calc((var(--header-height) - var(--bar-height)) / 2);
   pointer-events: none;
+  transition: top 360ms var(--ease), opacity 220ms ease;
+}
+
+.site-header.is-hidden {
+  top: calc(-1 * var(--header-height));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-header.is-hidden .nav-container {
+  pointer-events: none;
 }
 
 .nav-container {

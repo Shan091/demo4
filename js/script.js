@@ -53,11 +53,18 @@ const navToggle = $("#navToggle");
 const siteNav = $("#primary-nav");
 const navLinks = $$(".nav-link");
 const desktopQuery = window.matchMedia("(min-width: 1001px)");
+const siteHeader = $(".site-header");
+
+function revealHeader() {
+  siteHeader.classList.remove("is-hidden");
+}
 
 function setMenu(open, focusFirstLink = false) {
   siteNav.classList.toggle("is-open", open);
   navToggle.setAttribute("aria-expanded", String(open));
   navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+
+  if (open) revealHeader();
 
   if (open && focusFirstLink) {
     const firstLink = $("a", siteNav);
@@ -105,6 +112,55 @@ document.addEventListener("click", (event) => {
 desktopQuery.addEventListener("change", (event) => {
   if (event.matches) setMenu(false);
 });
+
+// ---------------------------------------------------------
+// Auto-hide header while scrolling down
+// ---------------------------------------------------------
+const HEADER_HIDE_AFTER = 140;
+const HEADER_DOWN_THRESHOLD = 16;
+const HEADER_UP_THRESHOLD = 8;
+let lastScrollY = Math.max(window.scrollY, 0);
+let downwardTravel = 0;
+let upwardTravel = 0;
+let headerScrollTicking = false;
+
+function updateHeaderVisibility() {
+  const currentY = Math.max(window.scrollY, 0);
+  const delta = currentY - lastScrollY;
+  const menuOpen = siteNav.classList.contains("is-open");
+
+  if (delta > 0) {
+    downwardTravel += delta;
+    upwardTravel = 0;
+  } else if (delta < 0) {
+    upwardTravel += Math.abs(delta);
+    downwardTravel = 0;
+  }
+
+  if (menuOpen || currentY <= HEADER_HIDE_AFTER) {
+    revealHeader();
+    downwardTravel = 0;
+    upwardTravel = 0;
+  } else if (downwardTravel >= HEADER_DOWN_THRESHOLD) {
+    siteHeader.classList.add("is-hidden");
+    downwardTravel = 0;
+  } else if (upwardTravel >= HEADER_UP_THRESHOLD) {
+    revealHeader();
+    upwardTravel = 0;
+  }
+
+  lastScrollY = currentY;
+  headerScrollTicking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!headerScrollTicking) {
+    headerScrollTicking = true;
+    requestAnimationFrame(updateHeaderVisibility);
+  }
+}, { passive: true });
+
+siteHeader.addEventListener("focusin", revealHeader);
 
 // ---------------------------------------------------------
 // Active navigation link
