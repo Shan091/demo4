@@ -34,13 +34,13 @@ html[data-theme="dark"] {
   --error: #ff9e9e;
   --error-soft: rgba(255, 120, 120, 0.1);
   --selection-bg: #4b2c80;
-  --glass-bg: rgba(17, 12, 25, 0.56);
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-edge: rgba(255, 255, 255, 0.36);
-  --glass-sheen: rgba(255, 255, 255, 0.13);
-  --glass-chip: rgba(255, 255, 255, 0.075);
-  --glass-chip-edge: rgba(255, 255, 255, 0.13);
-  --header-shadow: 0 24px 56px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  --glass-bg: rgba(17, 12, 25, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-edge: rgba(255, 255, 255, 0.44);
+  --glass-sheen: rgba(255, 255, 255, 0.17);
+  --glass-chip: rgba(255, 255, 255, 0.08);
+  --glass-chip-edge: rgba(255, 255, 255, 0.15);
+  --header-shadow: 0 26px 60px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
 }
 
 html[data-theme="light"] {
@@ -71,21 +71,22 @@ html[data-theme="light"] {
   --error: #a61b1b;
   --error-soft: rgba(166, 27, 27, 0.08);
   --selection-bg: #d7c7ff;
-  --glass-bg: rgba(255, 255, 255, 0.52);
-  --glass-border: rgba(70, 45, 96, 0.14);
-  --glass-edge: rgba(255, 255, 255, 0.92);
-  --glass-sheen: rgba(255, 255, 255, 0.72);
-  --glass-chip: rgba(255, 255, 255, 0.64);
-  --glass-chip-edge: rgba(255, 255, 255, 0.84);
-  --header-shadow: 0 20px 46px rgba(54, 32, 80, 0.12), 0 2px 8px rgba(54, 32, 80, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(80, 50, 110, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(70, 45, 96, 0.16);
+  --glass-edge: rgba(255, 255, 255, 0.96);
+  --glass-sheen: rgba(255, 255, 255, 0.6);
+  --glass-chip: rgba(255, 255, 255, 0.6);
+  --glass-chip-edge: rgba(255, 255, 255, 0.86);
+  --header-shadow: 0 24px 52px rgba(54, 32, 80, 0.14), 0 3px 10px rgba(54, 32, 80, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(80, 50, 110, 0.06);
 }
 
 :root {
   --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
   --font-body: "DM Sans", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", Consolas, monospace;
-  --header-height: 80px;
-  --bar-height: 62px;
+  --header-height: 74px;
+  --bar-height: 56px;
+  --bar-max-width: 1080px;
   --container: 1200px;
   --section-space: clamp(4.75rem, 9vw, 8.5rem);
   --radius-lg: 28px;
@@ -294,7 +295,7 @@ main,
 .nav-container {
   position: relative;
   isolation: isolate;
-  width: min(1280px, calc(100% - 2rem));
+  width: min(var(--bar-max-width), calc(100% - 2rem));
   height: var(--bar-height);
   margin-inline: auto;
   padding: 0 0.55rem 0 1rem;
@@ -315,11 +316,13 @@ main,
   border-radius: inherit;
   pointer-events: none;
   background:
-    radial-gradient(230px circle at var(--glass-x, 50%) var(--glass-y, -8%), var(--glass-sheen), transparent 72%),
-    linear-gradient(112deg, rgba(255, 255, 255, 0.09), transparent 33%, transparent 70%, rgba(255, 255, 255, 0.05)),
+    radial-gradient(260px circle at var(--glass-x, 50%) var(--glass-y, -8%), var(--glass-sheen), transparent 72%),
+    radial-gradient(190px circle at 92% 118%, var(--mint-soft), transparent 74%),
+    linear-gradient(112deg, rgba(255, 255, 255, 0.11), transparent 33%, transparent 70%, rgba(255, 255, 255, 0.055)),
     var(--glass-bg);
-  -webkit-backdrop-filter: blur(26px) saturate(185%);
-  backdrop-filter: blur(26px) saturate(185%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+  -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.04);
+  backdrop-filter: blur(30px) saturate(200%) brightness(1.04);
 }
 
 .nav-container::after {
@@ -351,8 +354,8 @@ main,
 .brand-mark {
   display: block;
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   overflow: visible;
   color: var(--violet);
   transition: transform 500ms var(--ease);
@@ -362,14 +365,18 @@ main,
   transform: translateY(-1px);
 }
 
-.brand-mark__orbit {
-  transform: rotate(-28deg);
-  transform-origin: 22px 22px;
-  transition: transform 700ms var(--ease);
+.brand-mark__tile {
+  fill: var(--violet-soft);
+  stroke: var(--glass-border);
 }
 
-.brand:hover .brand-mark__orbit {
-  transform: rotate(38deg);
+.brand-mark__cursor {
+  transform-origin: 23px 29px;
+  transition: transform 450ms var(--ease);
+}
+
+.brand:hover .brand-mark__cursor {
+  transform: translateX(2px);
 }
 
 .brand-copy {
@@ -3048,8 +3055,8 @@ html[data-theme="light"] .theme-toggle__icon {
 
 @media (max-width: 700px) {
   :root {
-    --header-height: 72px;
-    --bar-height: 56px;
+    --header-height: 66px;
+    --bar-height: 50px;
     --section-space: 4.5rem;
   }
 
@@ -3058,7 +3065,7 @@ html[data-theme="light"] .theme-toggle__icon {
     padding: 0 0.4rem 0 0.72rem;
     gap: 0.55rem;
   }
-  .brand-mark { width: 34px; height: 34px; }
+  .brand-mark { width: 32px; height: 32px; }
   .nav-actions { gap: 0.4rem; padding-left: 0.45rem; }
   .theme-toggle,
   .nav-toggle { width: 36px; height: 36px; }
