@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern portfolio concept for a first-year BCA student. Built with semantic HTML, CSS, and vanilla JavaScript.">
+  <meta name="theme-color" content="#0c0912" id="themeColor">
+  <title>Aarav Mehta | BCA Student Portfolio</title>
+
+  <!--
+    PERSONALIZE THIS PAGE
+    ---------------------
+    1. Replace the sample name, college, email, university, and links.
+    2. Replace sample achievements, certificates, projects, and activities.
+    3. Replace the print-ready resume download in script.js with a link to your PDF.
+    4. Keep the "Sample" labels until the content is genuinely yours.
+  -->
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0912'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23c5abff' stroke-width='1.5' stroke-dasharray='112 52'/%3E%3Cpath d='M18 46 32 16l14 30' fill='none' stroke='%23c5abff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 37h16' stroke='%2391f2d5' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='15' r='4' fill='%2391f2d5'/%3E%3C/svg%3E">
+
+  <!-- Fonts are the only external asset. The layout still works without them. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="page-texture" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       HEADER AND NAVIGATION
+  ========================================================== -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="#home">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <circle class="brand-mark__orbit" cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="82 38"/>
+          <path class="brand-mark__letter" d="M12.5 31.5 21.8 10.2 31.2 31.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="brand-mark__bar" d="M17 25.2h9.7" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linecap="round"/>
+          <circle class="brand-mark__dot" cx="35.1" cy="10" r="2.8" fill="var(--mint)"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>Aarav Mehta</strong>
+          <span>BCA student / 2026</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#home" data-nav="home" aria-current="location">Home</a></li>
+          <li><a class="nav-link" href="#about" data-nav="about">About</a></li>
+          <li><a class="nav-link" href="#skills" data-nav="skills">Skills</a></li>
+          <li><a class="nav-link" href="#achievements" data-nav="achievements">Achievements</a></li>
+          <li><a class="nav-link" href="#projects" data-nav="projects">Projects</a></li>
+          <li><a class="nav-link" href="#certifications" data-nav="certifications">Certifications</a></li>
+          <li><a class="nav-link" href="#activities" data-nav="activities">Activities</a></li>
+          <li><a class="nav-link" href="#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Change color theme">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         HERO
+    ========================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-spotlight" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="sample-badge">Sample profile</span>
+            <span>BCA first-year at Sunrise College of Computer Applications</span>
+          </p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-name">Aarav Mehta</span>
+            <span class="hero-line">
+              learning to
+              <span class="typing-wrap">
+                <span class="typing-text" id="typedText" aria-hidden="true">build.</span>
+                <span class="typing-cursor" aria-hidden="true"></span>
+                <span class="sr-only">build, solve, explore, and ship with code</span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-intro">
+            A curious BCA first-year exploring programming, problem-solving, and creative digital work through small projects and steady practice.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button--primary" href="#projects">
+              View my projects
+              <span class="button-arrow" aria-hidden="true"> ↓</span>
+            </a>
+            <button class="button button--secondary" id="resumeButton" type="button">
+              Download resume
+              <span class="button-arrow" aria-hidden="true"> ↓</span>
+            </button>
+          </div>
+
+          <nav class="hero-socials" aria-label="Social links">
+            <a class="social-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              GitHub <span aria-hidden="true"> ↗</span>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              LinkedIn <span aria-hidden="true"> ↗</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="hero-visual">
+          <div class="build-stage js-tilt">
+            <article class="build-log" aria-label="Sample build log snapshot">
+              <div class="build-log__bar">
+                <span>Build log / 001</span>
+                <span class="live-label"><i aria-hidden="true"></i>In progress</span>
+              </div>
+
+              <div class="build-log__main">
+                <p class="build-log__eyebrow">BCA first year / Pune, India / 2026-29</p>
+                <p class="build-log__statement">Small builds.<br><span>Clearer thinking.</span></p>
+                <p class="build-log__description">A running log of what I am learning, breaking, and rebuilding as a first-year student.</p>
+              </div>
+
+              <div class="build-log__rows">
+                <div class="build-row">
+                  <span class="build-row__num">01</span>
+                  <span class="build-row__name">Personal portfolio</span>
+                  <span class="build-row__status">In progress</span>
+                </div>
+                <div class="build-row">
+                  <span class="build-row__num">02</span>
+                  <span class="build-row__name">Simple calculator</span>
+                  <span class="build-row__status">Testing</span>
+                </div>
+                <div class="build-row">
+                  <span class="build-row__num">03</span>
+                  <span class="build-row__name">Student records</span>
+                  <span class="build-row__status">Learning</span>
+                </div>
+              </div>
+
+              <div class="build-log__foot">
+                <a href="#projects">Open project index <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <aside class="learning-note" aria-label="Current learning note">
+              <p class="learning-note__label">Currently curious about</p>
+              <p class="learning-note__copy">How data connects without feeling tangled.</p>
+              <span class="learning-note__meta">DBMS / week 04</span>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="back-to-top-sentinel" id="backToTopSentinel" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         MOVING SKILL STRIP
+    ========================================================== -->
+    <section class="skill-ticker" aria-label="Skills currently being explored">
+      <span class="ticker-label" aria-hidden="true">In progress</span>
+      <p class="sr-only">Currently exploring C, Python, Java, JavaScript, HTML, CSS, data structures, MySQL, Git, and Linux basics.</p>
+      <div class="ticker-window" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>C</span><span class="ticker-slash">/</span>
+            <span>Python</span><span class="ticker-slash">/</span>
+            <span>Java</span><span class="ticker-slash">/</span>
+            <span>JavaScript</span><span class="ticker-slash">/</span>
+            <span>HTML</span><span class="ticker-slash">/</span>
+            <span>CSS</span><span class="ticker-slash">/</span>
+            <span>DSA</span><span class="ticker-slash">/</span>
+            <span>MySQL</span><span class="ticker-slash">/</span>
+            <span>Git</span><span class="ticker-slash">/</span>
+            <span>Linux</span><span class="ticker-slash">/</span>
+          </div>
+          <div class="ticker-group">
+            <span>C</span><span class="ticker-slash">/</span>
+            <span>Python</span><span class="ticker-slash">/</span>
+            <span>Java</span><span class="ticker-slash">/</span>
+            <span>JavaScript</span><span class="ticker-slash">/</span>
+            <span>HTML</span><span class="ticker-slash">/</span>
+            <span>CSS</span><span class="ticker-slash">/</span>
+            <span>DSA</span><span class="ticker-slash">/</span>
+            <span>MySQL</span><span class="ticker-slash">/</span>
+            <span>Git</span><span class="ticker-slash">/</span>
+            <span>Linux</span><span class="ticker-slash">/</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT
+    ========================================================== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="about-title">A first-year with a <span class="accent-text">long runway.</span></h2>
+          <p class="section-desc">
+            I am at the beginning of the journey, and that is the point. This portfolio grows as I learn, practise, and build.
+          </p>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-quote reveal">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              I’m not trying to look experienced. I’m trying to become capable.
+            </blockquote>
+            <p class="quote-caption">How I approach learning</p>
+          </div>
+
+          <div class="about-story reveal">
+            <p class="about-lead">
+              I chose BCA because I wanted to understand how software works, not just how to use it. The course gives me a structure, but most of my learning happens when I build something small.
+            </p>
+            <p>
+              Right now I am practising C and Python fundamentals, experimenting with JavaScript interfaces, and learning to break problems into smaller steps before writing code. I enjoy web development, problem-solving, and the logic behind clean systems.
+            </p>
+
+            <ul class="about-facts" aria-label="Learning context and goals">
+              <li class="about-fact">
+                <span class="fact-label">Why BCA</span>
+                <p>A structured path into programming, databases, and computer science fundamentals.</p>
+              </li>
+              <li class="about-fact">
+                <span class="fact-label">Learning goals</span>
+                <p>Write cleaner code, finish more projects, and explain my decisions clearly.</p>
+              </li>
+              <li class="about-fact">
+                <span class="fact-label">What comes next</span>
+                <p>Build an internship-ready foundation through practice, feedback, and real team work.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SKILLS
+    ========================================================== -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="skills-title">Skills in <span class="accent-text">motion.</span></h2>
+          <p class="section-desc">
+            These are self-assessed starting points, not certificates. Use Personalize to hide anything you have not learned yet, then reset whenever you want the full list back.
+          </p>
+        </div>
+
+        <div class="skills-toolbar reveal">
+          <p class="skills-note">
+            Levels are editable in <code>index.html</code>. Removed skills are remembered in this browser only.
+          </p>
+          <div class="skills-actions">
+            <button class="button button--compact" id="editSkills" type="button" aria-pressed="false">Personalize</button>
+            <button class="text-button" id="resetSkills" type="button" disabled>Reset skills</button>
+          </div>
+        </div>
+        <p class="sr-only" id="skillsStatus" aria-live="polite"></p>
+
+        <div class="skills-bento">
+          <article class="skill-card skill-card--programming reveal">
+            <div class="skill-card__head">
+              <div>
+                <h3>Programming</h3>
+                <p>Building logic, one problem at a time.</p>
+              </div>
+              <span class="card-glyph" aria-hidden="true">&lt;/&gt;</span>
+            </div>
+
+            <ul class="skill-list">
+              <li class="skill-item" data-skill="c">
+                <div class="skill-item__main">
+                  <span class="skill-name">C</span>
+                  <span class="skill-level">Exploring</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide C from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="python">
+                <div class="skill-item__main">
+                  <span class="skill-name">Python</span>
+                  <span class="skill-level">Practising</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide Python from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="java">
+                <div class="skill-item__main">
+                  <span class="skill-name">Java</span>
+                  <span class="skill-level">Exploring</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide Java from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="javascript-programming">
+                <div class="skill-item__main">
+                  <span class="skill-name">JavaScript</span>
+                  <span class="skill-level">Practising</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide JavaScript from the programming list">×</button>
+              </li>
+            </ul>
+            <p class="skills-empty" hidden>Everything here is hidden. Reset skills to bring the list back.</p>
+          </article>
+
+          <article class="skill-card skill-card--web reveal">
+            <div class="skill-card__head">
+              <div>
+                <h3>Web development</h3>
+                <p>Turning structure and style into usable pages.</p>
+              </div>
+              <span class="card-glyph" aria-hidden="true">{ }</span>
+            </div>
+
+            <ul class="skill-list">
+              <li class="skill-item" data-skill="html">
+                <div class="skill-item__main">
+                  <span class="skill-name">HTML</span>
+                  <span class="skill-level">Practising</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide HTML from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="css">
+                <div class="skill-item__main">
+                  <span class="skill-name">CSS</span>
+                  <span class="skill-level">Practising</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide CSS from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="javascript-web">
+                <div class="skill-item__main">
+                  <span class="skill-name">JavaScript</span>
+                  <span class="skill-level">Exploring</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide JavaScript from the web list">×</button>
+              </li>
+            </ul>
+            <p class="skills-empty" hidden>Everything here is hidden. Reset skills to bring the list back.</p>
+          </article>
+
+          <article class="skill-card skill-card--fundamentals reveal">
+            <div class="skill-card__head">
+              <div>
+                <h3>CS fundamentals</h3>
+                <p>The ideas underneath the code.</p>
+              </div>
+              <span class="card-glyph" aria-hidden="true">#</span>
+            </div>
+
+            <ul class="skill-list">
+              <li class="skill-item" data-skill="dsa">
+                <div class="skill-item__main">
+                  <span class="skill-name">Data structures and algorithms</span>
+                  <span class="skill-level">Exploring</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide data structures and algorithms from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="oop">
+                <div class="skill-item__main">
+                  <span class="skill-name">Object-oriented programming</span>
+                  <span class="skill-level">Exploring</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide object-oriented programming from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="dbms">
+                <div class="skill-item__main">
+                  <span class="skill-name">Database management</span>
+                  <span class="skill-level">Practising</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide database management from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="networks">
+                <div class="skill-item__main">
+                  <span class="skill-name">Computer networks</span>
+                  <span class="skill-level">Exploring</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide computer networks from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="operating-systems">
+                <div class="skill-item__main">
+                  <span class="skill-name">Operating systems</span>
+                  <span class="skill-level">Exploring</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide operating systems from the skill list">×</button>
+              </li>
+            </ul>
+            <p class="skills-empty" hidden>Everything here is hidden. Reset skills to bring the list back.</p>
+          </article>
+
+          <article class="skill-card skill-card--tools reveal">
+            <div class="skill-card__head">
+              <div>
+                <h3>Tools and platforms</h3>
+                <p>A growing everyday toolkit.</p>
+              </div>
+              <span class="card-glyph" aria-hidden="true">&gt;_</span>
+            </div>
+
+            <ul class="skill-list">
+              <li class="skill-item" data-skill="git-github">
+                <div class="skill-item__main">
+                  <span class="skill-name">Git and GitHub</span>
+                  <span class="skill-level">Practising</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide Git and GitHub from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="vs-code">
+                <div class="skill-item__main">
+                  <span class="skill-name">VS Code</span>
+                  <span class="skill-level">Comfortable</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide VS Code from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="mysql">
+                <div class="skill-item__main">
+                  <span class="skill-name">MySQL</span>
+                  <span class="skill-level">Practising</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide MySQL from the skill list">×</button>
+              </li>
+              <li class="skill-item" data-skill="linux">
+                <div class="skill-item__main">
+                  <span class="skill-name">Linux basics</span>
+                  <span class="skill-level">Exploring</span>
+                </div>
+                <span class="skill-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+                <button class="skill-remove" type="button" aria-label="Hide Linux basics from the skill list">×</button>
+              </li>
+            </ul>
+            <p class="skills-empty" hidden>Everything here is hidden. Reset skills to bring the list back.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACHIEVEMENTS
+    ========================================================== -->
+    <section class="section achievements" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+        <div class="achievements-panel">
+          <div class="achievements-head reveal">
+            <div class="section-head section-head--achievements">
+              <h2 class="section-title" id="achievements-title">Achievements that show <span class="accent-text">the climb.</span></h2>
+              <p class="section-desc">
+                A first-year portfolio should show honest progress: what was learned, attempted, completed, and shared. Replace each card with verifiable work as it happens.
+              </p>
+            </div>
+
+            <div class="sample-alert" role="note">
+              <span class="sample-alert__mark" aria-hidden="true">!</span>
+              <p>
+                <strong>Placeholder content.</strong> Every card below is a sample. No result, award, certificate, or participation claim is real until you replace it with verified details and proof.
+              </p>
+            </div>
+
+            <div class="achievement-controls">
+              <div class="filter-bar" role="group" aria-label="Filter achievements by category">
+                <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-button" type="button" data-filter="academic" aria-pressed="false">Academic</button>
+                <button class="filter-button" type="button" data-filter="programming" aria-pressed="false">Programming</button>
+                <button class="filter-button" type="button" data-filter="projects" aria-pressed="false">Projects</button>
+                <button class="filter-button" type="button" data-filter="events" aria-pressed="false">Events</button>
+                <button class="filter-button" type="button" data-filter="learning" aria-pressed="false">Learning</button>
+                <button class="filter-button" type="button" data-filter="leadership" aria-pressed="false">Leadership</button>
+              </div>
+              <p class="achievement-count" id="achievementCount" aria-live="polite">Showing all 6 sample entries</p>
+            </div>
+          </div>
+
+          <div class="achievement-grid" id="achievementGrid">
+            <article class="achievement-card achievement-card--academic reveal" data-category="academic">
+              <div class="achievement-card__top">
+                <span class="category-label">Academic</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <p class="achievement-date">Academic year 2026-27</p>
+              <h3>Semester merit recognition</h3>
+              <p class="achievement-copy">
+                Placeholder for a strong semester result, subject score, or department-level recognition. Add the verified result and the year.
+              </p>
+              <div class="achievement-card__bottom">
+                <div class="proof-mini" aria-hidden="true">
+                  <span>Proof</span>
+                  <small>image placeholder</small>
+                </div>
+                <button class="text-link proof-button" type="button" aria-label="Preview proof placeholder for Semester merit recognition">Preview proof</button>
+              </div>
+            </article>
+
+            <article class="achievement-card achievement-card--programming reveal" data-category="programming">
+              <div class="achievement-card__top">
+                <span class="category-label">Programming</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <p class="achievement-date">Ongoing / 2026</p>
+              <h3>Coding practice milestone</h3>
+              <p class="achievement-copy">
+                Placeholder for solved practice problems or a completed beginner challenge. Add the real platform, count, and date when you have them.
+              </p>
+              <div class="achievement-card__bottom">
+                <div class="proof-mini" aria-hidden="true">
+                  <span>Proof</span>
+                  <small>profile screenshot</small>
+                </div>
+                <button class="text-link proof-button" type="button" aria-label="Preview proof placeholder for Coding practice milestone">Preview proof</button>
+              </div>
+            </article>
+
+            <article class="achievement-card reveal" data-category="projects">
+              <div class="achievement-card__top">
+                <span class="category-label">Projects</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <p class="achievement-date">Practice build / 2026</p>
+              <h3>Student record manager</h3>
+              <p class="achievement-copy">
+                Placeholder for a beginner Python project that adds, searches, and stores student records.
+              </p>
+              <div class="achievement-card__bottom">
+                <div class="proof-mini" aria-hidden="true">
+                  <span>Proof</span>
+                  <small>repository link</small>
+                </div>
+                <button class="text-link proof-button" type="button" aria-label="Preview proof placeholder for Student record manager">Preview proof</button>
+              </div>
+            </article>
+
+            <article class="achievement-card reveal" data-category="events">
+              <div class="achievement-card__top">
+                <span class="category-label">Technical event</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <p class="achievement-date">Event date to add</p>
+              <h3>Campus hackathon participation</h3>
+              <p class="achievement-copy">
+                Placeholder for a hackathon or coding event entry. Include your team, the prompt, and what you built.
+              </p>
+              <div class="achievement-card__bottom">
+                <div class="proof-mini" aria-hidden="true">
+                  <span>Proof</span>
+                  <small>certificate or photo</small>
+                </div>
+                <button class="text-link proof-button" type="button" aria-label="Preview proof placeholder for Campus hackathon participation">Preview proof</button>
+              </div>
+            </article>
+
+            <article class="achievement-card reveal" data-category="learning">
+              <div class="achievement-card__top">
+                <span class="category-label">Learning</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <p class="achievement-date">Course date to add</p>
+              <h3>Python fundamentals course</h3>
+              <p class="achievement-copy">
+                Placeholder for an online course, NPTEL module, or guided learning challenge. Keep the completed modules factual.
+              </p>
+              <div class="achievement-card__bottom">
+                <div class="proof-mini" aria-hidden="true">
+                  <span>Proof</span>
+                  <small>completion image</small>
+                </div>
+                <button class="text-link proof-button" type="button" aria-label="Preview proof placeholder for Python fundamentals course">Preview proof</button>
+              </div>
+            </article>
+
+            <article class="achievement-card achievement-card--leadership reveal" data-category="leadership">
+              <div class="achievement-card__top">
+                <span class="category-label">Leadership and community</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <div class="achievement-card__leadership">
+                <div>
+                  <p class="achievement-date">Semester and date to add</p>
+                  <h3>Peer learning volunteer</h3>
+                  <p class="achievement-copy">
+                    Placeholder for a study circle, coding club contribution, workshop, or peer-learning session. Describe the format and your actual contribution.
+                  </p>
+                </div>
+                <div class="achievement-card__bottom">
+                  <div class="proof-mini" aria-hidden="true">
+                    <span>Proof</span>
+                    <small>event or thank-you image</small>
+                  </div>
+                  <button class="text-link proof-button" type="button" aria-label="Preview proof placeholder for Peer learning volunteer">Preview proof</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS
+    ========================================================== -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="projects-title">Practice, <span class="accent-text">shipped.</span></h2>
+          <p class="section-desc">
+            Small builds are where the learning becomes real. These sample project ideas are sized for a first-year student. Project covers are design placeholders, not screenshots.
+          </p>
+        </div>
+
+        <div class="sample-alert sample-alert--compact reveal" role="note">
+          <span class="sample-alert__mark" aria-hidden="true">!</span>
+          <p><strong>Demo projects.</strong> Replace descriptions, links, and cover labels with your own completed work.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project-card--large reveal">
+            <div class="project-cover project-cover--portfolio">
+              <span class="project-cover__caption" aria-hidden="true">Cover placeholder</span>
+              <span class="project-cover__mark" aria-hidden="true">AM</span>
+              <span class="project-cover__detail" aria-hidden="true">&lt;html /&gt;</span>
+              <button class="project-cover__action" type="button" data-project-open data-project-practice="Semantic structure, responsive layout, theme persistence, and accessible interactions." aria-haspopup="dialog">
+                <span class="project-cover__open">Open details</span>
+                <span class="sr-only"> for Personal portfolio website</span>
+              </button>
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Sample project / Web / 2026</p>
+              <h3>Personal portfolio website</h3>
+              <p class="project-summary">A responsive portfolio built with semantic HTML, custom CSS, and small JavaScript interactions.</p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <div class="project-actions">
+                <button class="card-action" type="button" data-placeholder-action="GitHub repository" aria-label="Open GitHub repository placeholder for Personal portfolio website">GitHub <span aria-hidden="true">↗</span></button>
+                <button class="card-action" type="button" data-placeholder-action="Live demo" aria-label="Open live demo placeholder for Personal portfolio website">Live demo <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--medium reveal">
+            <div class="project-cover project-cover--calculator">
+              <span class="project-cover__caption" aria-hidden="true">Cover placeholder</span>
+              <span class="project-cover__mark" aria-hidden="true">=</span>
+              <span class="project-cover__detail" aria-hidden="true">23 + 19</span>
+              <button class="project-cover__action" type="button" data-project-open data-project-practice="Functions, events, input handling, and edge cases." aria-haspopup="dialog">
+                <span class="project-cover__open">Open details</span>
+                <span class="sr-only"> for Simple calculator</span>
+              </button>
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Sample project / Web / 2026</p>
+              <h3>Simple calculator</h3>
+              <p class="project-summary">A calculator that handles keyboard input, clear and reset actions, and basic error states.</p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <div class="project-actions">
+                <button class="card-action" type="button" data-placeholder-action="GitHub repository" aria-label="Open GitHub repository placeholder for Simple calculator">GitHub <span aria-hidden="true">↗</span></button>
+                <button class="card-action" type="button" data-placeholder-action="Live demo" aria-label="Open live demo placeholder for Simple calculator">Live demo <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-cover project-cover--records">
+              <span class="project-cover__caption" aria-hidden="true">Cover placeholder</span>
+              <span class="project-cover__mark" aria-hidden="true">SR</span>
+              <span class="project-cover__detail" aria-hidden="true">records[]</span>
+              <button class="project-cover__action" type="button" data-project-open data-project-practice="Dictionaries, functions, file handling, and input validation." aria-haspopup="dialog">
+                <span class="project-cover__open">Open details</span>
+                <span class="sr-only"> for Student record manager</span>
+              </button>
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Sample project / Python / 2026</p>
+              <h3>Student record manager</h3>
+              <p class="project-summary">A console app for adding, searching, updating, and storing student records.</p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>Python</li><li>File handling</li>
+              </ul>
+              <div class="project-actions">
+                <button class="card-action" type="button" data-placeholder-action="GitHub repository" aria-label="Open GitHub repository placeholder for Student record manager">GitHub <span aria-hidden="true">↗</span></button>
+                <button class="card-action" type="button" data-placeholder-action="Live demo" aria-label="Open live demo placeholder for Student record manager">Live demo <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-cover project-cover--todo">
+              <span class="project-cover__caption" aria-hidden="true">Cover placeholder</span>
+              <span class="project-cover__mark" aria-hidden="true">✓</span>
+              <span class="project-cover__detail" aria-hidden="true">task.done</span>
+              <button class="project-cover__action" type="button" data-project-open data-project-practice="DOM updates, event delegation, local state, and keyboard support." aria-haspopup="dialog">
+                <span class="project-cover__open">Open details</span>
+                <span class="sr-only"> for To-do list application</span>
+              </button>
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Sample project / Web / 2026</p>
+              <h3>To-do list application</h3>
+              <p class="project-summary">A task list with add, complete, filter, and delete interactions, plus saved progress.</p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <div class="project-actions">
+                <button class="card-action" type="button" data-placeholder-action="GitHub repository" aria-label="Open GitHub repository placeholder for To-do list application">GitHub <span aria-hidden="true">↗</span></button>
+                <button class="card-action" type="button" data-placeholder-action="Live demo" aria-label="Open live demo placeholder for To-do list application">Live demo <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-cover project-cover--library">
+              <span class="project-cover__caption" aria-hidden="true">Cover placeholder</span>
+              <span class="project-cover__mark" aria-hidden="true">BK</span>
+              <span class="project-cover__detail" aria-hidden="true">SQL / DB</span>
+              <button class="project-cover__action" type="button" data-project-open data-project-practice="Database tables, queries, relationships, and Python and MySQL integration." aria-haspopup="dialog">
+                <span class="project-cover__open">Open details</span>
+                <span class="sr-only"> for Library management system</span>
+              </button>
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Sample project / Python and MySQL / 2026</p>
+              <h3>Library management system</h3>
+              <p class="project-summary">A database practice project for managing books, members, and lending records with SQL.</p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>Python</li><li>MySQL</li>
+              </ul>
+              <div class="project-actions">
+                <button class="card-action" type="button" data-placeholder-action="GitHub repository" aria-label="Open GitHub repository placeholder for Library management system">GitHub <span aria-hidden="true">↗</span></button>
+                <button class="card-action" type="button" data-placeholder-action="Live demo" aria-label="Open live demo placeholder for Library management system">Live demo <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--half reveal">
+            <div class="project-cover project-cover--guess">
+              <span class="project-cover__caption" aria-hidden="true">Cover placeholder</span>
+              <span class="project-cover__mark" aria-hidden="true">?</span>
+              <span class="project-cover__detail" aria-hidden="true">guess(1, 100)</span>
+              <button class="project-cover__action" type="button" data-project-open data-project-practice="Loops, conditionals, random numbers, and clear feedback." aria-haspopup="dialog">
+                <span class="project-cover__open">Open details</span>
+                <span class="sr-only"> for Number guessing game</span>
+              </button>
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Sample project / Python / 2026</p>
+              <h3>Number guessing game</h3>
+              <p class="project-summary">A beginner game that gives higher or lower hints and tracks the number of attempts.</p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>Python</li>
+              </ul>
+              <div class="project-actions">
+                <button class="card-action" type="button" data-placeholder-action="GitHub repository" aria-label="Open GitHub repository placeholder for Number guessing game">GitHub <span aria-hidden="true">↗</span></button>
+                <button class="card-action" type="button" data-placeholder-action="Live demo" aria-label="Open live demo placeholder for Number guessing game">Live demo <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--half reveal">
+            <div class="project-cover project-cover--tic-tac-toe">
+              <span class="project-cover__caption" aria-hidden="true">Cover placeholder</span>
+              <span class="project-cover__mark" aria-hidden="true">XO</span>
+              <span class="project-cover__detail" aria-hidden="true">3 x 3</span>
+              <button class="project-cover__action" type="button" data-project-open data-project-practice="Arrays, game state, win checking, and replay logic." aria-haspopup="dialog">
+                <span class="project-cover__open">Open details</span>
+                <span class="sr-only"> for Tic-tac-toe game</span>
+              </button>
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Sample project / Web / 2026</p>
+              <h3>Tic-tac-toe game</h3>
+              <p class="project-summary">A browser game for two players with win detection, reset controls, and accessible status updates.</p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <div class="project-actions">
+                <button class="card-action" type="button" data-placeholder-action="GitHub repository" aria-label="Open GitHub repository placeholder for Tic-tac-toe game">GitHub <span aria-hidden="true">↗</span></button>
+                <button class="card-action" type="button" data-placeholder-action="Live demo" aria-label="Open live demo placeholder for Tic-tac-toe game">Live demo <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="section-footnote reveal">Cover art is intentionally abstract. Swapping it for a real screenshot will make each project stronger.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CERTIFICATIONS
+    ========================================================== -->
+    <section class="section certifications" id="certifications" aria-labelledby="certifications-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="certifications-title">Certificates, <span class="accent-text">once earned.</span></h2>
+          <p class="section-desc">
+            This section is ready for real proof. View any card to see the certificate preview interaction, then replace the sample details with your own document.
+          </p>
+        </div>
+
+        <div class="sample-alert sample-alert--compact reveal" role="note">
+          <span class="sample-alert__mark" aria-hidden="true">!</span>
+          <p><strong>Sample certificates.</strong> None of the items below represent a completed qualification.</p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-type">Programming certificate</span>
+              <span class="sample-badge">Sample</span>
+            </div>
+            <span class="cert-mark" aria-hidden="true">{ }</span>
+            <h3>Programming fundamentals</h3>
+            <dl class="cert-details">
+              <div><dt>Issuer</dt><dd class="cert-issuer">Sample learning platform</dd></div>
+              <div><dt>Completed</dt><dd class="cert-date">Month 2026</dd></div>
+            </dl>
+            <button class="cert-button" type="button" data-cert-open aria-label="View certificate: Programming fundamentals (sample)">
+              View certificate
+            </button>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-type">Python certificate</span>
+              <span class="sample-badge">Sample</span>
+            </div>
+            <span class="cert-mark" aria-hidden="true">PY</span>
+            <h3>Python starter course</h3>
+            <dl class="cert-details">
+              <div><dt>Issuer</dt><dd class="cert-issuer">Sample course provider</dd></div>
+              <div><dt>Completed</dt><dd class="cert-date">Month 2026</dd></div>
+            </dl>
+            <button class="cert-button" type="button" data-cert-open aria-label="View certificate: Python starter course (sample)">
+              View certificate
+            </button>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-type">Web development certificate</span>
+              <span class="sample-badge">Sample</span>
+            </div>
+            <span class="cert-mark" aria-hidden="true">CSS</span>
+            <h3>Responsive web basics</h3>
+            <dl class="cert-details">
+              <div><dt>Issuer</dt><dd class="cert-issuer">Sample learning platform</dd></div>
+              <div><dt>Completed</dt><dd class="cert-date">Month 2026</dd></div>
+            </dl>
+            <button class="cert-button" type="button" data-cert-open aria-label="View certificate: Responsive web basics (sample)">
+              View certificate
+            </button>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-type">Database certificate</span>
+              <span class="sample-badge">Sample</span>
+            </div>
+            <span class="cert-mark" aria-hidden="true">SQL</span>
+            <h3>SQL and database basics</h3>
+            <dl class="cert-details">
+              <div><dt>Issuer</dt><dd class="cert-issuer">Sample course provider</dd></div>
+              <div><dt>Completed</dt><dd class="cert-date">Month 2026</dd></div>
+            </dl>
+            <button class="cert-button" type="button" data-cert-open aria-label="View certificate: SQL and database basics (sample)">
+              View certificate
+            </button>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-type">Workshop certificate</span>
+              <span class="sample-badge">Sample</span>
+            </div>
+            <span class="cert-mark" aria-hidden="true">WK</span>
+            <h3>College technical workshop</h3>
+            <dl class="cert-details">
+              <div><dt>Issuer</dt><dd class="cert-issuer">Sample college department</dd></div>
+              <div><dt>Completed</dt><dd class="cert-date">Month 2026</dd></div>
+            </dl>
+            <button class="cert-button" type="button" data-cert-open aria-label="View certificate: College technical workshop (sample)">
+              View certificate
+            </button>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-type">Online course certificate</span>
+              <span class="sample-badge">Sample</span>
+            </div>
+            <span class="cert-mark" aria-hidden="true">✓</span>
+            <h3>Online course completion</h3>
+            <dl class="cert-details">
+              <div><dt>Issuer</dt><dd class="cert-issuer">Sample online academy</dd></div>
+              <div><dt>Completed</dt><dd class="cert-date">Month 2026</dd></div>
+            </dl>
+            <button class="cert-button" type="button" data-cert-open aria-label="View certificate: Online course completion (sample)">
+              View certificate
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACTIVITIES
+    ========================================================== -->
+    <section class="section activities" id="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="activities-title">Beyond the <span class="accent-text">classroom.</span></h2>
+          <p class="section-desc">
+            Workshops, events, and small contributions are part of the learning. These demo entries show how the participation timeline will grow.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <time class="timeline-date" datetime="2026-09">Sep 2026</time>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="category-label">Workshop</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <h3>College coding workshop</h3>
+              <p>Placeholder for a beginner Python or web development workshop run by the college.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <time class="timeline-date" datetime="2026-08">Aug 2026</time>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="category-label">Technical seminar</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <h3>Department tech seminar</h3>
+              <p>Placeholder for a seminar on careers, emerging technology, or student project presentations.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <time class="timeline-date" datetime="2026-07">Jul 2026</time>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="category-label">Hackathon</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <h3>Beginner hackathon participation</h3>
+              <p>Placeholder for a campus or online hackathon. Add the team, theme, and completed prototype.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <time class="timeline-date" datetime="2026-06">Jun 2026</time>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="category-label">Tech fest</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <h3>College technology festival</h3>
+              <p>Placeholder for volunteering, presenting, or helping run a department event.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <time class="timeline-date" datetime="2026-05">May 2026</time>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="category-label">Peer learning</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <h3>Study circle contribution</h3>
+              <p>Placeholder for a peer study circle or a short session you helped organise or lead.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <time class="timeline-date" datetime="2026-04">Apr 2026</time>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="category-label">Community</span>
+                <span class="sample-badge">Sample</span>
+              </div>
+              <h3>Coding club activity</h3>
+              <p>Placeholder for a coding club, department activity, or student community contribution.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EDUCATION
+    ========================================================== -->
+    <section class="section education" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="education-title">A foundation, <span class="accent-text">being built.</span></h2>
+          <p class="section-desc">
+            The formal path so far. Education details, college names, and dates are sample content and should be replaced with your own.
+          </p>
+        </div>
+
+        <div class="education-track">
+          <article class="education-card education-card--current reveal">
+            <div class="education-card__top">
+              <span class="category-label">Currently studying</span>
+              <span class="sample-badge">Sample</span>
+            </div>
+            <p class="education-years"><time datetime="2026">2026</time> to <time datetime="2029">2029</time></p>
+            <h3>Bachelor of Computer Applications</h3>
+            <p class="education-school">Sunrise College of Computer Applications</p>
+            <p class="education-university">State Technical University</p>
+            <dl class="education-facts">
+              <div><dt>Current year</dt><dd>First year</dd></div>
+              <div><dt>Expected graduation</dt><dd>2029</dd></div>
+            </dl>
+            <ul class="tech-list education-modules" aria-label="Sample first-year subjects">
+              <li>Programming fundamentals</li>
+              <li>Mathematics</li>
+              <li>Digital logic</li>
+              <li>Communication skills</li>
+            </ul>
+          </article>
+
+          <article class="education-card reveal">
+            <div class="education-card__top">
+              <span class="category-label">Before BCA</span>
+              <span class="sample-badge">Sample</span>
+            </div>
+            <p class="education-years">Completed <time datetime="2026">2026</time></p>
+            <h3>Higher Secondary, Class 12</h3>
+            <p class="education-school">Science with Computer Applications</p>
+            <p class="education-university">Greenfield Senior Secondary School</p>
+            <dl class="education-facts">
+              <div><dt>Qualification</dt><dd>Class 12</dd></div>
+              <div><dt>Result</dt><dd>Add verified result</dd></div>
+            </dl>
+            <p class="education-note">This space can hold your previous school, stream, and verified result once you are ready to publish it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT
+    ========================================================== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <h2 class="section-title" id="contact-title">Have a question or a project idea<span class="accent-text">?</span></h2>
+          <p class="section-desc">
+            I am always glad to talk about learning, student projects, or a beginner-friendly collaboration.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:aarav.mehta@example.com">aarav.mehta@example.com <span aria-hidden="true">↗</span></a>
+            </li>
+            <li>
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com <span aria-hidden="true">↗</span></a>
+            </li>
+            <li>
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">linkedin.com <span aria-hidden="true">↗</span></a>
+            </li>
+            <li>
+              <span class="contact-label">Location</span>
+              <span>Pune, India <span class="sample-inline">(sample)</span></span>
+            </li>
+          </ul>
+
+          <p class="sample-note">These are sample contact details. Replace the email and profile links before publishing.</p>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <h3>Leave a note</h3>
+          <p class="form-intro">The form checks your input in the browser. It does not send anything to a server.</p>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" minlength="2" required aria-describedby="nameError">
+                <p class="form-error" id="nameError" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="emailError">
+                <p class="form-error" id="emailError" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="What would you like to talk about?" minlength="3" required aria-describedby="subjectError">
+              <p class="form-error" id="subjectError" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write a short message" minlength="10" required aria-describedby="messageError"></textarea>
+              <p class="form-error" id="messageError" aria-live="polite"></p>
+            </div>
+
+            <button class="button button--primary form-submit" type="submit">
+              Send message
+              <span aria-hidden="true"> →</span>
+            </button>
+
+            <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
+            <p class="form-disclaimer">Demo only. Validation happens locally and no message is transmitted.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+              <circle class="brand-mark__orbit" cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="82 38"/>
+              <path class="brand-mark__letter" d="M12.5 31.5 21.8 10.2 31.2 31.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="brand-mark__bar" d="M17 25.2h9.7" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linecap="round"/>
+              <circle class="brand-mark__dot" cx="35.1" cy="10" r="2.8" fill="var(--mint)"/>
+            </svg>
+            <span class="brand-copy">
+              <strong>Aarav Mehta</strong>
+              <span>BCA student / 2026</span>
+            </span>
+          </a>
+          <p>A learning portfolio built with semantic HTML, CSS, and vanilla JavaScript.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">About</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="currentYear">2026</span> Aarav Mehta. Demo portfolio. Replace names, links, and sample content before publishing.</p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL AND FEEDBACK LAYERS
+  ========================================================== -->
+  <dialog class="preview-dialog" id="previewDialog" aria-labelledby="previewTitle">
+    <div class="preview-dialog__panel">
+      <div class="preview-dialog__top">
+        <p class="preview-dialog__kicker" id="previewKicker">Preview</p>
+        <button class="preview-dialog__close" type="button" data-dialog-close aria-label="Close preview">×</button>
+      </div>
+      <h2 id="previewTitle">Preview</h2>
+      <div class="preview-dialog__body" id="previewBody"></div>
+    </div>
+  </dialog>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+</body>
+</html>
